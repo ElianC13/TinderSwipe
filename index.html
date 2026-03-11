@@ -1,6 +1,8 @@
 <title>Tinder Swipe</title>
+<div class="shadow">
 <main>
     <section>
+        <div class="white-blk"></div>
         <header>
             <img src="/img/tinder-logo.webp" alt="Tinder Logo">
         </header>
@@ -35,6 +37,7 @@
         </footer>
     </section>
 </main>
+</div>
 
 <style>
  *, *::before, *::after {
@@ -52,6 +55,17 @@
     background-color: #e5e5e5;
  }
 
+ .white-blk {
+    position: absolute;
+    background: #f6f6f6;
+    inset: 0;
+    z-index: -10;
+ }
+
+ .shadow {
+    filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.3));
+ }
+
 
  main {
     background: url(/img/iphone.webp) no-repeat;
@@ -60,11 +74,9 @@
     height: 640px;
     display: flex;
     position: relative;
-    filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.3));
  }
 
  section {
-    background-color: #f6f6f6;
     width: 100%;
     border-radius: 32px;
     display: flex;
