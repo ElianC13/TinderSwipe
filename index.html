@@ -281,7 +281,7 @@
             // no hay distancia recorrida
             if (pullDeltaX === 0) return
             //change the flag to indicate we are animating
-            inAnimating = true
+            isAnimating = true
             // calculate the rotation of the card using the distance
             const deg = pullDeltaX / 18
             //apply the transformation to the card
@@ -341,8 +341,36 @@
         }
     }
 
-
-
     document.addEventListener('mousedown', startDrag)
     document.addEventListener('touchstart', startDrag, { passive: true })
+
+    // BOTONES
+    const undoBtn = document.querySelector('.is-remove')
+    const favBtn = document.querySelector('.is-fav')
+
+    // obtiene la carta que está arriba
+    function getCurrentCard() {
+        const cards = document.querySelectorAll('.cards article')
+        return cards[cards.length - 1]
+    }
+
+    function swipe(direction) {
+        const card = getCurrentCard()
+        if (!card) return
+
+        if (direction === 'left') {
+            card.classList.add('go-left')
+        } else {
+            card.classList.add('go-right')
+        }
+
+        card.addEventListener('transitionend', () => {
+            card.remove()
+        })
+    }
+
+    // conectar botones
+    undoBtn.addEventListener('click', () => swipe('left'))
+    favBtn.addEventListener('click', () => swipe('right'))
+    
 </script>
